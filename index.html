@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Signature Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Email Signature Generator</h1>
+        <p>For Beyond Talking employees</p>
+      </header>
+
+      <div class="main-content">
+        <div class="form-section">
+          <h2>Signature Information</h2>
+          <form id="footerForm">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                value=""
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="title">Title</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Enter your job title"
+                value=""
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="companyName">Company Name</label>
+              <input
+                type="text"
+                id="companyName"
+                name="companyName"
+                placeholder="Enter company name"
+                value="Beyond Talking"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter phone number"
+                value=""
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter email address"
+                value=""
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="linkedin">LinkedIn Username</label>
+              <input
+                type="text"
+                id="linkedin"
+                name="linkedin"
+                placeholder="username"
+                value=""
+              />
+              <small style="color: #6c757d">No need to include linkedin.com/in/</small>
+            </div>
+
+            <div class="form-group">
+              <label for="website">Website</label>
+              <input
+                type="text"
+                id="website"
+                name="website"
+                placeholder="example.com"
+                value="beyondtalking.se"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Postal Address</label>
+              <textarea
+                id="address"
+                name="address"
+                rows="3"
+                placeholder="Street Address&#10;City, Country"
+              >
+Masthamnsgatan 3
+SE-413 29 G&#246;teborg, Sweden</textarea
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Logo/Image Source (Optional)</label>
+              <div style="margin-bottom: 10px">
+                <label style="display: inline-block; margin-right: 20px">
+                  <input type="radio" name="imageSource" value="url" checked />
+                  URL
+                </label>
+                <label style="display: inline-block">
+                  <input type="radio" name="imageSource" value="upload" />
+                  Upload Image
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="imageUrlGroup">
+              <label for="imageUrl">Image URL</label>
+              <input
+                type="text"
+                id="imageUrl"
+                name="imageUrl"
+                placeholder="https://example.com/logo.png"
+              />
+              <small style="color: #28a745"
+                >✓ Recommended: Works in all email clients including
+                Gmail</small
+              >
+              <small style="color: #6c757d; display: block; margin-top: 5px;">Use webp, png, or jpg format. No svg.</small>
+            </div>
+
+            <div class="form-group" id="imageUploadGroup" style="display: none">
+              <label for="imageUpload">Upload Image (Base64)</label>
+              <input
+                type="file"
+                id="imageUpload"
+                name="imageUpload"
+                accept="image/*"
+              />
+              <small style="color: #dc3545"
+                >⚠ Warning: Gmail and some email clients block base64 images.
+                Use URL instead for best compatibility.</small
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="imageAlt">Image Alt Text</label>
+              <input
+                type="text"
+                id="imageAlt"
+                name="imageAlt"
+                placeholder="Logo description"
+              />
+            </div>
+
+            <button type="submit" class="btn-primary">
+              Generate Signature
+            </button>
+          </form>
+        </div>
+
+        <div class="preview-section">
+          <h2>Preview</h2>
+          <div id="preview" class="preview-container">
+            <p class="placeholder">
+              Your email signature preview will appear here
+            </p>
+          </div>
+
+          <div class="actions">
+            <button id="copyHtml" class="btn-secondary" disabled>
+              Copy HTML
+            </button>
+            <button id="downloadHtml" class="btn-secondary" disabled>
+              Download HTML
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-section" id="codeSection" style="display: none">
+        <h2>Generated HTML Code</h2>
+        <textarea
+          id="htmlCode"
+          readonly
+          style="font-family: 'Courier New', monospace"
+        ></textarea>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
